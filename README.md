@@ -1,4 +1,9 @@
-# Paper Orator
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sw23/paper-orator/main/.github/assets/logo-dark.svg">
+    <img alt="Paper Orator" src="https://raw.githubusercontent.com/sw23/paper-orator/main/.github/assets/logo-light.svg" width="444">
+  </picture>
+</h1>
 
 Turn PDF papers into narrated audio podcasts posted to an RSS feed. Reads the source word-for-word, with AI-summarized figures and tables and AI text-to-speech.
 
