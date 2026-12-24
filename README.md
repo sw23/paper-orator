@@ -5,7 +5,12 @@
   </picture>
 </h1>
 
-Turn PDF papers into narrated audio podcasts posted to an RSS feed. Reads the source word-for-word, with AI-summarized figures and tables and AI text-to-speech.
+<p align="center"><em>Turn PDF papers into narrated audio podcasts</em></p>
+
+[![CI](https://img.shields.io/github/actions/workflow/status/sw23/paper-orator/ci.yml?branch=main&label=CI)](https://github.com/sw23/paper-orator/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/sw23/paper-orator)](LICENSE)
+
+Paper Orator reads a PDF word for word with AI text-to-speech, describes its figures and tables, and posts the audio to an RSS feed for your podcast app.
 
 ## How It Works
 
@@ -33,18 +38,12 @@ You need Azure resources for four services. Create them in the [Azure Portal](ht
 
 ## Installation
 
+Paper Orator needs Python 3.9 or newer.
+
 ```bash
 git clone https://github.com/sw23/paper-orator.git
 cd paper-orator
 pip install .
-```
-
-For development:
-
-```bash
-pip install -e ".[dev]"
-ruff check src tests   # lint
-pytest                 # run the test suite (no Azure credentials needed)
 ```
 
 ## Quick Start
@@ -116,6 +115,8 @@ paper-orator process paper.pdf \
 This updates `output/feed.xml` and uploads both the MP3 and feed to Azure Blob Storage.
 
 ## CLI Reference
+
+`paper-orator --version` prints the version, and `--help` after any command lists its options.
 
 ### `paper-orator init`
 
@@ -217,6 +218,14 @@ register_provider("ocr", "custom", MyCustomExtractor)
 ```
 
 3. Set `providers.ocr: custom` in your config file and add a corresponding `custom:` config section. The provider receives `custom.ocr` if present, otherwise the whole `custom:` section.
+
+## Development
+
+```bash
+pip install -e ".[dev]"
+ruff check src tests   # lint
+pytest                 # run the test suite (no Azure credentials needed)
+```
 
 ## Contributing
 
